@@ -24,6 +24,30 @@
           "value": "若等式成立，就能在所问的整个词类中由数字词的重复结构恢复精确的无理性指数。一个反例则会在该词类内部给出严格不等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Binary periods are included without a long-run condition. For periods of at least three the long runs must occur arbitrarily late. An unbounded sequence of run lengths yields positive infinity on both sides.",
+        "correspondence": {
+          "conclusion": "The irrationality exponent of the base expansion and the Diophantine exponent of the digit word are equal in the extended reals.",
+          "correspondence": "The digit index is shifted by one in the series and the central sequence. Factor membership and finite periodic tails replace their equivalent prose descriptions.",
+          "definitions": "Definitions One dot One, Three dot Four, Seven dot One and Seven dot Two, together with Sections Two and Three, supply the two exponents, the digit value, the directive run structure and the word language.",
+          "hypotheses": "The compressed directive cycles through distinct digits with positive run lengths. Its period is two or its run lengths reach at least three infinitely often. All digits must fit in the chosen integer base.",
+          "reviewer": "site-review-cWG7MoYRXLNWtUctpiaHrBOKNon0XwP0-sntPtSeqqc",
+          "scope": "The target follows the author’s full restricted equality question. The finite versus bounded equivalence of Conjecture Eight dot Four addresses a separate question.",
+          "source_statement": "The open paragraph on page forty-five asks for the equality from Proposition Seven dot Six on the regular episturmian words satisfying the assumptions of Theorem Seven dot Four."
+        },
+        "dependencies": "Mathlib supplies lists, rationals, real powers, infinite sums and extended real suprema. The mathematical correspondence uses the paper’s definitions of right palindromic closure, equal factor languages and fractional powers.",
+        "domains": "Bases, periods and run lengths are natural numbers with the stated lower bounds. Letters are the available digits, central words are finite lists, and both exponents are suprema of real parameters in the extended reals.",
+        "evidence": {
+          "audit_sha256": "940fdaffe485b8062a1cabb8826a1f80dfd3fc88dae3f1a4aff054bb16a362c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43245cec0bcc9ee75923660b58ba966c42172280f3feca4bc71baf87cc0a702a"
+        },
+        "nonvacuity": "The standard word of a three-digit cyclic directive with all run lengths equal to three satisfies the nonbinary assumptions and has bounded partial quotients. A binary cyclic directive with runs of length one satisfies the first branch.",
+        "preparer": "site-publication-3d61a14bdea81ba924e1c962e7206b32749514b2",
+        "reviewer": "site-review-cWG7MoYRXLNWtUctpiaHrBOKNon0XwP0-sntPtSeqqc",
+        "source_sha256": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c",
+        "target_digest": "1391dbf1d758356bd14501bd81e81e5c61bd952b189b2b9dac3cbc302450f9be"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "3d61a14bdea81ba924e1c962e7206b32749514b2",
         "sha256": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1391dbf1d758356bd14501bd81e81e5c61bd952b189b2b9dac3cbc302450f9be"
     }
   }

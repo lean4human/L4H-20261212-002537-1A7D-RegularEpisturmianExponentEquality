@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two is included. Leading zero digits contribute exactly zero and leave subsequent place values intact.",
+      "clause": "base-expansion",
+      "conclusion": "The defined real value is the fractional base expansion introduced before the proposed equality.",
+      "definitions": "Each digit is a member of the finite type of digits below the base. The real series divides the digit at position n by the base to the power n plus one.",
+      "dependencies": "The real series and numeral coercions are supplied by Mathlib. Definition Seven dot Two fixes the expansion being encoded.",
+      "hypotheses": "The lower bound on the base gives a positive denominator and geometric convergence since all digits are between zero and the base minus one.",
+      "nonvacuity": "A binary alternating directive with positive runs has a standard word made from valid base-two digits.",
+      "quantifiers": "The target quantifies over every natural base at least two and reads the digit at each zero-based position.",
+      "scope_and_credit": "Peltomäki gives the digit-to-real definition on page forty-four of the third arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Runs of length one are included. In the case where the period equals the base, the first block uses all the available digits.",
+      "clause": "regular-directive",
+      "conclusion": "The directive is precisely the concatenation of maximal constant runs, with its lengths giving the partial quotients.",
+      "definitions": "The sum of the lengths of earlier runs gives the start of a run. The cycle repeats after its first block of pairwise distinct digits.",
+      "dependencies": "Positive integer lengths make the start indices strictly increasing and unbounded. Every directive position therefore lies in exactly one of the specified runs.",
+      "hypotheses": "The period is at least two and at most the base. Pairwise distinct cycle digits make successive runs have different letters, including at the cyclic boundary.",
+      "nonvacuity": "For any allowed base and period, the residue of the run index modulo the period gives a valid cycle, and positive constant lengths give complete directive runs.",
+      "quantifiers": "The whole cycle, positive run-length sequence and directive are universally quantified and the constraints hold at every run and every position in that run.",
+      "scope_and_credit": "Peltomäki defines the run representation in Equation Two and regularity in Definition Three dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one in the manuscript is index zero in Lean. The first closure yields a single letter and extends the empty word.",
+      "clause": "right-palindromic-closure",
+      "conclusion": "Lean expresses the closure rule with reversal, concatenation and length, and applies it to every pair of consecutive central words.",
+      "definitions": "A shortest right palindromic closure reverses to itself, extends the prefix, and has length at most every palindromic extension of that prefix.",
+      "dependencies": "For a fixed prefix and total length at most twice its length, all the appended letters are determined by reflection. This gives uniqueness at the minimum.",
+      "hypotheses": "The initial central word is empty, and every later input prefix is the preceding central word with the next directive letter appended.",
+      "nonvacuity": "Every finite prefix followed by its reverse is a palindromic extension, so a shortest such extension exists at each step.",
+      "quantifiers": "The same central sequence is used at every step. Minimality compares against every palindromic extension sharing the prescribed prefix.",
+      "scope_and_credit": "The central words and the closure construction follow Peltomäki’s Section Three on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is a factor on both sides. A factor ending at the last letter of a central word is permitted by the weak length inequality.",
+      "clause": "factor-language",
+      "conclusion": "Every finite factor of the standard limit appears in a central word, and every central factor persists in that limit. The equivalence therefore gives equality of languages.",
+      "definitions": "A factor of the infinite word is a contiguous finite block. A central factor is obtained by dropping an initial part and taking the stated length within bounds.",
+      "dependencies": "The factor-language encoding uses the nesting and unbounded lengths supplied by successive palindromic closure. No choice of intercept is needed in the target.",
+      "hypotheses": "Each central word is a prefix of its successor, and appending one directive letter before closure forces their lengths to grow without bound.",
+      "nonvacuity": "The standard limit itself satisfies the factor equivalence and provides a word for each valid directive.",
+      "quantifiers": "The equivalence ranges over all finite digit lists and asks for an occurrence on each side, at a word position or in some central word.",
+      "scope_and_credit": "Peltomäki defines episturmian words by equality with the language of the standard word in Section Three on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single long run followed by runs of length two fails the second branch. Infinitely many runs of length exactly three satisfy it.",
+      "clause": "theorem-seven-dot-four-range",
+      "conclusion": "The additional domain condition is precisely the disjunction in Theorem Seven dot Four, which the open question explicitly imports.",
+      "definitions": "For integer run lengths, a limit superior at least three is equivalent to the occurrence of values at least three at unbounded indices.",
+      "dependencies": "The lower bound of three is an integer threshold. Eventual failure at that threshold is equivalent to an eventual bound of two.",
+      "hypotheses": "The binary period branch and the run-length branch form a disjunction. The binary branch alone permits all positive run-length sequences.",
+      "nonvacuity": "Period three with every run length equal to three gives a bounded nonbinary instance in this domain. Period two with all lengths one gives an instance of the first branch.",
+      "quantifiers": "The natural threshold in the second branch is arbitrary. A witness at or after it can be chosen separately for every threshold.",
+      "scope_and_credit": "The hypotheses come from Peltomäki’s Theorem Seven dot Four on page forty-four and are cited in his open question on page forty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive reduced denominator permits exponentiation for every real exponent and denominator one is valid. Equality at the approximation limit is excluded by the strict comparison.",
+      "clause": "irrationality-exponent",
+      "conclusion": "Taking the supremum after embedding the real exponents into the extended reals gives the irrationality exponent with positive infinity available.",
+      "definitions": "The rational type encodes each rational by its reduced representative with positive denominator. The real power and reciprocal encode the negative exponent of that denominator.",
+      "dependencies": "Reduced positive denominators make the reciprocal formulation agree with the power of the denominator to the negative exponent. The statement uses the Mathlib rational and real types.",
+      "hypotheses": "The approximation uses the real number defined by the digit series and the strict inequality involving its absolute error.",
+      "nonvacuity": "For exponent zero there are infinitely many rational numbers in the open interval of radius one about the given real number, so the admissible set is nonempty.",
+      "quantifiers": "For each real exponent the approximation must hold for infinitely many distinct rational values. The supremum is taken over the admissible real exponents.",
+      "scope_and_credit": "Definition Seven dot One is Peltomäki’s cited definition. The universal equality is his later question on page forty-five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial block may be empty. The periodic tail may be exactly one copy, several full copies, or full copies followed by a proper initial piece of the period.",
+      "clause": "diophantine-exponent",
+      "conclusion": "The ratio is whole prefix length divided by initial block length plus one period. The supremum of the admitted real exponents allows positive infinity.",
+      "definitions": "The first length marks the end of the initial block, the positive second length gives the period, and the last length counts the entire prefix.",
+      "dependencies": "A finite tail of length at least the period with the stated positional equalities is determined by repeating its first period and truncating at the final position.",
+      "hypotheses": "The prefix contains a whole period after its initial block. The word letters agree at distance equal to that period whenever both positions lie in its periodic part.",
+      "nonvacuity": "For any threshold choose a nonempty whole prefix as the period and an empty initial block. This witnesses the exponent one.",
+      "quantifiers": "For each real exponent and every length threshold, a prefix length and decomposition into an initial block and a nonempty period are allowed to depend on that threshold.",
+      "scope_and_credit": "The exponent is Definition One dot One on page three, with fractional powers defined in Section Two on page four of Peltomäki’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For period two Proposition Seven dot Six proves equality. Unbounded partial quotients make both exponents positive infinity. The all-two example of Proposition Seven dot Seven fails the domain condition.",
+      "clause": "exponent-equality",
+      "conclusion": "The target is equality in the extended reals, retaining both directions of comparison and the possible infinite value.",
+      "definitions": "The two operands are respectively the extended real supremum for approximating the digit expansion and the extended real supremum for the repetition ratios of the word.",
+      "dependencies": "Proposition Seven dot Three gives the lower bound for the irrationality exponent. Theorem Six dot Six supplies the infinite Diophantine exponent for unbounded partial quotients.",
+      "hypotheses": "The equality retains both Definition Three dot Four and the exact additional condition from Theorem Seven dot Four.",
+      "nonvacuity": "Positive bounded run lengths equal to three on a three-digit cycle yield a standard word in the branch for which the paper leaves the equality open.",
+      "quantifiers": "Equality is required for every permitted integer base and every episturmian digit word with a regular directive satisfying one of the two branches.",
+      "scope_and_credit": "Peltomäki poses the restricted equality after Proposition Seven dot Seven. He credits Bugeaud and Kim for the Sturmian equality stated in Proposition Seven dot Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43245cec0bcc9ee75923660b58ba966c42172280f3feca4bc71baf87cc0a702a",
+  "repository": "lean4human/L4H-20261212-002537-1A7D-RegularEpisturmianExponentEquality",
+  "reviewer_operation": "site-review-cWG7MoYRXLNWtUctpiaHrBOKNon0XwP0-sntPtSeqqc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph on page forty-five fixes the conclusion by its reference to Proposition Seven dot Six and the hypotheses by its reference to Theorem Seven dot Four. The digit range and value, both suprema, positive directive runs, shortest palindromic closures, factor-language equality and the disjunction match the definitions and the theorem. The outer quantifiers preserve every admissible base and word, and equality retains both finite and infinite cases.",
+  "source_digest": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c",
+  "target_id": "proposition"
+}
