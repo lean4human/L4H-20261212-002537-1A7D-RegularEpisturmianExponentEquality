@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer base $b\\ge 2$ and a right-infinite digit word $t=t_1t_2\\cdots$ with $t_n\\in\\{0,\\ldots,b-1\\}$, put $\\xi_{t,b}=\\sum_{n\\ge 1} t_n/b^n$.",
+      "id": "base-expansion",
+      "lean_fragment": "        palindrome.length ≤ (prefixWord ++ otherSuffix).length)\n  let fractionalValue : ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take integers $2\\le d\\le b$. A regular directive word of period $d$ is a concatenation $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$ of constant runs with positive integer lengths $a_k$, where $x_1,\\ldots,x_d$ are pairwise distinct digits and $x_{k+d}=x_k$ for every $k\\ge 1$. The run lengths $a_k$ are the partial quotients.",
+      "id": "regular-directive",
+      "lean_fragment": "        (∀ j : ℕ, u + j + v < m → word (u + j + v) = word (u + j)) ∧\n        rho ≤ (m : ℝ) / ((u + v : ℕ) : ℝ))}\n  2 ≤ b →\n  2 ≤ d →\n  d ≤ b →\n  (∀ k : ℕ, cycle (k + d) = cycle k) →\n  (∀ i j : ℕ, i < d → j < d → cycle i = cycle j → i = j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Delta=y_1y_2\\cdots$ and form $u_1=\\varepsilon$ and $u_{k+1}=(u_k y_k)^{(+)}$, where $w^{(+)}$ is the shortest palindrome with prefix $w$.",
+      "id": "right-palindromic-closure",
+      "lean_fragment": "  let shortestPalindrome : List (Fin b) → List (Fin b) → Prop :=\n    fun prefixWord palindrome =>\n      palindrome.reverse = palindrome ∧\n      (∃ suffixWord : List (Fin b), palindrome = prefixWord ++ suffixWord) ∧\n      (∀ otherSuffix : List (Fin b),\n        (prefixWord ++ otherSuffix).reverse = prefixWord ++ otherSuffix →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The standard word with directive $\\Delta$ is the limit of the $u_k$. A word $t$ is episturmian with directive $\\Delta$ if it has exactly the same finite contiguous factors as that standard word.",
+      "id": "factor-language",
+      "lean_fragment": "  (∀ k j : ℕ, j < runs k → directive (runStart k + j) = cycle k) →\n  central 0 = [] →\n  (∀ k : ℕ, shortestPalindrome (central k ++ [directive k]) (central (k + 1))) →\n  (∀ w : List (Fin b),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every such base and every regular episturmian digit word $t$ of period $d$ with partial quotients $(a_k)_{k\\ge 1}$ satisfying $d=2$ or $\\limsup_{k\\to\\infty} a_k\\ge 3$.",
+      "id": "theorem-seven-dot-four-range",
+      "lean_fragment": "    (∃ i : ℕ, List.ofFn (fun j : Fin w.length => word (i + j.val)) = w) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The irrationality exponent $\\mu(\\xi)$ is the supremum of the real $\\rho$ for which $|\\xi-p/q|<q^{-\\rho}$ holds for infinitely many distinct rationals $p/q$, written in lowest terms with $q\\ge 1$.",
+      "id": "irrationality-exponent",
+      "lean_fragment": "    tsum (fun n : ℕ => ((word n).val : ℝ) / (b : ℝ) ^ (n + 1))\n  let irrationalityExponent : EReal :=\n    sSup {value : EReal | ∃ rho : ℝ, value = (rho : EReal) ∧\n      Set.Infinite {r : ℚ |",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/|UV|\\ge\\rho$. Here $U$ and $V$ are finite words, $V$ is nonempty and $V^e$ is a fractional power with $e\\ge 1$, consisting of complete copies of $V$ followed by a possibly empty proper prefix of $V$. Both suprema may be infinite.",
+      "id": "diophantine-exponent",
+      "lean_fragment": "        abs (fractionalValue - (r : ℝ)) < 1 / Real.rpow (r.den : ℝ) rho}}\n  let diophantineExponent : EReal :=\n    sSup {value : EReal | ∃ rho : ℝ, value = (rho : EReal) ∧\n      (∀ threshold : ℕ, ∃ u v m : ℕ,\n        threshold ≤ m ∧ 0 < v ∧ u + v ≤ m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Peltomäki asks whether\n$$\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$$\nfor every such base and every regular episturmian digit word $t$ of period $d$ with partial quotients $(a_k)_{k\\ge 1}$ satisfying $d=2$ or $\\limsup_{k\\to\\infty} a_k\\ge 3$.",
+      "id": "exponent-equality",
+      "lean_fragment": "    (∃ i : ℕ, List.ofFn (fun j : Fin w.length => word (i + j.val)) = w) ↔\n    (∃ k i : ℕ, i + w.length ≤ (central k).length ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d61a14bdea81ba924e1c962e7206b32749514b2",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Peltomäki’s equality question for every admissible base and regular episturmian digit word. It retains the binary case and the condition that a partial quotient reaches at least three infinitely often in the other cases.",
+      "credit": "Jarkko Peltomäki posed the question after Proposition Seven dot Seven. Yann Bugeaud and Dong Han Kim proved equality for Sturmian words. Peltomäki records the general lower bound and gives a strict example outside the stated range.",
+      "motivation": "The repetition structure of a digit word supplies a lower bound for the irrationality exponent of the number it represents. The question asks whether that bound is always attained in the specified class of regular episturmian words.",
+      "statement": "For an integer base $b\\ge 2$ and a right-infinite digit word $t=t_1t_2\\cdots$ with $t_n\\in\\{0,\\ldots,b-1\\}$, put $\\xi_{t,b}=\\sum_{n\\ge 1} t_n/b^n$. Peltomäki asks whether\n$$\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$$\nfor every such base and every regular episturmian digit word $t$ of period $d$ with partial quotients $(a_k)_{k\\ge 1}$ satisfying $d=2$ or $\\limsup_{k\\to\\infty} a_k\\ge 3$.\n\nThe irrationality exponent $\\mu(\\xi)$ is the supremum of the real $\\rho$ for which $|\\xi-p/q|<q^{-\\rho}$ holds for infinitely many distinct rationals $p/q$, written in lowest terms with $q\\ge 1$. The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/|UV|\\ge\\rho$. Here $U$ and $V$ are finite words, $V$ is nonempty and $V^e$ is a fractional power with $e\\ge 1$, consisting of complete copies of $V$ followed by a possibly empty proper prefix of $V$. Both suprema may be infinite.",
+      "title": "Equality of irrationality and Diophantine exponents for regular episturmian words"
+    },
+    "zh": {
+      "contribution": "冻结命题保留所有允许的整数底数，纳入二字母周期，以及部分商无穷多次达到至少三的其他规则周期，并要求两个指数在扩展实数中相等。",
+      "credit": "Jarkko Peltomäki 在命题七点七的证明之后提出此问。Yann Bugeaud 和 Dong Han Kim 证明了斯图姆词情形的等式。Peltomäki 给出一般下界，并给出假设范围之外的严格不等式例子。",
+      "motivation": "数字词的前缀重复给出其对应实数的无理性指数下界。原文进一步追问，在指定的规则上斯图姆词类中，重复结构能否确定这个指数的精确值。",
+      "statement": "设 $b\\ge 2$ 为整数，$t=t_1t_2\\cdots$ 为向右无限的数字词，且 $t_n\\in\\{0,\\ldots,b-1\\}$。令 $\\xi_{t,b}=\\sum_{n\\ge 1}t_n/b^n$。Peltomäki 问，对每个这样的底数及每个周期为 $d$ 的规则上斯图姆数字词 $t$，若其部分商 $(a_k)_{k\\ge 1}$ 满足 $d=2$ 或 $\\limsup_{k\\to\\infty}a_k\\ge 3$，是否都有\n$$\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$$\n\n无理性指数 $\\mu(\\xi)$ 是使 $|\\xi-p/q|<q^{-\\rho}$ 对无穷多个互不相同的有理数 $p/q$ 成立的实数 $\\rho$ 的上确界。这里用既约分数表示，并取 $q\\ge 1$。丢番图指数 $\\operatorname{dio}(t)$ 是使 $t$ 有任意长的前缀 $UV^e$ 满足 $|UV^e|/|UV|\\ge\\rho$ 的实数 $\\rho$ 的上确界。这里 $U$ 和 $V$ 是有限词，$V$ 非空，$V^e$ 是 $e\\ge 1$ 的分数幂，由若干完整的 $V$ 和一个可以为空的真前缀组成。两个上确界都允许为无穷。",
+      "title": "规则上斯图姆词的无理性指数与丢番图指数是否相等"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002537-1A7D-RegularEpisturmianExponentEquality",
+  "review_scope": {
+    "boundary_cases": "Binary periods are included without a long-run condition. For periods of at least three the long runs must occur arbitrarily late. An unbounded sequence of run lengths yields positive infinity on both sides.",
+    "correspondence": {
+      "conclusion": "The irrationality exponent of the base expansion and the Diophantine exponent of the digit word are equal in the extended reals.",
+      "correspondence": "The digit index is shifted by one in the series and the central sequence. Factor membership and finite periodic tails replace their equivalent prose descriptions.",
+      "definitions": "Definitions One dot One, Three dot Four, Seven dot One and Seven dot Two, together with Sections Two and Three, supply the two exponents, the digit value, the directive run structure and the word language.",
+      "hypotheses": "The compressed directive cycles through distinct digits with positive run lengths. Its period is two or its run lengths reach at least three infinitely often. All digits must fit in the chosen integer base.",
+      "reviewer": "site-review-cWG7MoYRXLNWtUctpiaHrBOKNon0XwP0-sntPtSeqqc",
+      "scope": "The target follows the author’s full restricted equality question. The finite versus bounded equivalence of Conjecture Eight dot Four addresses a separate question.",
+      "source_statement": "The open paragraph on page forty-five asks for the equality from Proposition Seven dot Six on the regular episturmian words satisfying the assumptions of Theorem Seven dot Four."
+    },
+    "dependencies": "Mathlib supplies lists, rationals, real powers, infinite sums and extended real suprema. The mathematical correspondence uses the paper’s definitions of right palindromic closure, equal factor languages and fractional powers.",
+    "domains": "Bases, periods and run lengths are natural numbers with the stated lower bounds. Letters are the available digits, central words are finite lists, and both exponents are suprema of real parameters in the extended reals.",
+    "nonvacuity": "The standard word of a three-digit cyclic directive with all run lengths equal to three satisfies the nonbinary assumptions and has bounded partial quotients. A binary cyclic directive with runs of length one satisfies the first branch.",
+    "preparer": "site-publication-3d61a14bdea81ba924e1c962e7206b32749514b2",
+    "reviewer": "site-review-cWG7MoYRXLNWtUctpiaHrBOKNon0XwP0-sntPtSeqqc",
+    "source_sha256": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c",
+    "target_digest": "1391dbf1d758356bd14501bd81e81e5c61bd952b189b2b9dac3cbc302450f9be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Seven, page forty-five, the paragraph immediately after the proof of Proposition Seven dot Seven.",
+    "path": "README.md",
+    "prior_credit": "Bugeaud and Kim proved equality for Sturmian words. Peltomäki gives the general lower bound in Proposition Seven dot Three, records the strict threshold under the question’s hypotheses in Theorem Seven dot Four, and proves that regular words with unbounded partial quotients give equality at infinity by Theorem Six dot Six and Proposition Seven dot Three. Proposition Seven dot Seven gives strict inequality for a three-letter example whose partial quotients are all two.",
+    "revision": "3d61a14bdea81ba924e1c962e7206b32749514b2",
+    "sha256": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c"
+  },
+  "source_digest": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c",
+  "sources": {
+    "README.md": {
+      "sha256": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (b d : ℕ) (word : ℕ → Fin b) (cycle : ℕ → Fin b)\n    (runs : ℕ → ℕ) (directive : ℕ → Fin b) (central : ℕ → List (Fin b)),\n  let runStart : ℕ → ℕ := fun k => Finset.sum (Finset.range k) runs\n  let shortestPalindrome : List (Fin b) → List (Fin b) → Prop :=\n    fun prefixWord palindrome =>\n      palindrome.reverse = palindrome ∧\n      (∃ suffixWord : List (Fin b), palindrome = prefixWord ++ suffixWord) ∧\n      (∀ otherSuffix : List (Fin b),\n        (prefixWord ++ otherSuffix).reverse = prefixWord ++ otherSuffix →\n        palindrome.length ≤ (prefixWord ++ otherSuffix).length)\n  let fractionalValue : ℝ :=\n    tsum (fun n : ℕ => ((word n).val : ℝ) / (b : ℝ) ^ (n + 1))\n  let irrationalityExponent : EReal :=\n    sSup {value : EReal | ∃ rho : ℝ, value = (rho : EReal) ∧\n      Set.Infinite {r : ℚ |\n        abs (fractionalValue - (r : ℝ)) < 1 / Real.rpow (r.den : ℝ) rho}}\n  let diophantineExponent : EReal :=\n    sSup {value : EReal | ∃ rho : ℝ, value = (rho : EReal) ∧\n      (∀ threshold : ℕ, ∃ u v m : ℕ,\n        threshold ≤ m ∧ 0 < v ∧ u + v ≤ m ∧\n        (∀ j : ℕ, u + j + v < m → word (u + j + v) = word (u + j)) ∧\n        rho ≤ (m : ℝ) / ((u + v : ℕ) : ℝ))}\n  2 ≤ b →\n  2 ≤ d →\n  d ≤ b →\n  (∀ k : ℕ, cycle (k + d) = cycle k) →\n  (∀ i j : ℕ, i < d → j < d → cycle i = cycle j → i = j) →\n  (∀ k : ℕ, 0 < runs k) →\n  (∀ k j : ℕ, j < runs k → directive (runStart k + j) = cycle k) →\n  central 0 = [] →\n  (∀ k : ℕ, shortestPalindrome (central k ++ [directive k]) (central (k + 1))) →\n  (∀ w : List (Fin b),\n    (∃ i : ℕ, List.ofFn (fun j : Fin w.length => word (i + j.val)) = w) ↔\n    (∃ k i : ℕ, i + w.length ≤ (central k).length ∧\n      ((central k).drop i).take w.length = w)) →\n  (d = 2 ∨ ∀ threshold : ℕ, ∃ k : ℕ, threshold ≤ k ∧ 3 ≤ runs k) →\n  irrationalityExponent = diophantineExponent\n",
+    "state": "preparing",
+    "target_digest": "1391dbf1d758356bd14501bd81e81e5c61bd952b189b2b9dac3cbc302450f9be"
+  },
+  "target_id": "proposition"
+}
