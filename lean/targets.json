@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-002537-1A7D-RegularEpisturmianExponentEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer base $b\\ge 2$ and a right-infinite digit word $t=t_1t_2\\cdots$ with $t_n\\in\\{0,\\ldots,b-1\\}$, put $\\xi_{t,b}=\\sum_{n\\ge 1} t_n/b^n$. Peltomäki asks whether\n$$\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$$\nfor every such base and every regular episturmian digit word $t$ of period $d$ with partial quotients $(a_k)_{k\\ge 1}$ satisfying $d=2$ or $\\limsup_{k\\to\\infty} a_k\\ge 3$.\n\nThe irrationality exponent $\\mu(\\xi)$ is the supremum of the real $\\rho$ for which $|\\xi-p/q|<q^{-\\rho}$ holds for infinitely many distinct rationals $p/q$, written in lowest terms with $q\\ge 1$. The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/|UV|\\ge\\rho$. Here $U$ and $V$ are finite words, $V$ is nonempty and $V^e$ is a fractional power with $e\\ge 1$, consisting of complete copies of $V$ followed by a possibly empty proper prefix of $V$. Both suprema may be infinite.",
+          "title": "Equality of irrationality and Diophantine exponents for regular episturmian words",
+          "value": "Equality would recover the exact irrationality exponent from repetitions in a prescribed digit word throughout the class in the question. A counterexample would exhibit strict inequality inside that class."
+        },
+        "zh": {
+          "statement": "设 $b\\ge 2$ 为整数，$t=t_1t_2\\cdots$ 为向右无限的数字词，且 $t_n\\in\\{0,\\ldots,b-1\\}$。令 $\\xi_{t,b}=\\sum_{n\\ge 1}t_n/b^n$。Peltomäki 问，对每个这样的底数及每个周期为 $d$ 的规则上斯图姆数字词 $t$，若其部分商 $(a_k)_{k\\ge 1}$ 满足 $d=2$ 或 $\\limsup_{k\\to\\infty}a_k\\ge 3$，是否都有\n$$\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$$\n\n无理性指数 $\\mu(\\xi)$ 是使 $|\\xi-p/q|<q^{-\\rho}$ 对无穷多个互不相同的有理数 $p/q$ 成立的实数 $\\rho$ 的上确界。这里用既约分数表示，并取 $q\\ge 1$。丢番图指数 $\\operatorname{dio}(t)$ 是使 $t$ 有任意长的前缀 $UV^e$ 满足 $|UV^e|/|UV|\\ge\\rho$ 的实数 $\\rho$ 的上确界。这里 $U$ 和 $V$ 是有限词，$V$ 非空，$V^e$ 是 $e\\ge 1$ 的分数幂，由若干完整的 $V$ 和一个可以为空的真前缀组成。两个上确界都允许为无穷。",
+          "title": "规则上斯图姆词的无理性指数与丢番图指数是否相等",
+          "value": "若等式成立，就能在所问的整个词类中由数字词的重复结构恢复精确的无理性指数。一个反例则会在该词类内部给出严格不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Seven, page forty-five, the paragraph immediately after the proof of Proposition Seven dot Seven.",
+        "path": "README.md",
+        "prior_credit": "Bugeaud and Kim proved equality for Sturmian words. Peltomäki gives the general lower bound in Proposition Seven dot Three, records the strict threshold under the question’s hypotheses in Theorem Seven dot Four, and proves that regular words with unbounded partial quotients give equality at infinity by Theorem Six dot Six and Proposition Seven dot Three. Proposition Seven dot Seven gives strict inequality for a three-letter example whose partial quotients are all two.",
+        "revision": "3d61a14bdea81ba924e1c962e7206b32749514b2",
+        "sha256": "2be34578b4aa431b19eeb871a0647f8b0297c9b7c497a9f21b0761f8f31c147c"
+      },
+      "state": "preparing",
+      "target_digest": "1391dbf1d758356bd14501bd81e81e5c61bd952b189b2b9dac3cbc302450f9be"
+    }
+  }
 }
